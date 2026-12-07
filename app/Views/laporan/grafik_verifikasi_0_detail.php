@@ -40,6 +40,9 @@ $this->extend('template/index');
             <button type="button" id="detail-refresh" class="btn btn-default verification-detail__refresh">
                 <i class="fa fa-refresh" aria-hidden="true"></i> Muat ulang
             </button>
+            <a id="detail-export-excel" class="btn btn-default verification-detail__export" href="<?= esc(base_url('cetak/grafik_verifikasi_0_detail') . '?tahun=' . (int) $tahun, 'attr') ?>">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i> Export Excel
+            </a>
         </div>
 
         <div class="verification-detail__table-info">

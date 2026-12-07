@@ -86,12 +86,27 @@ $(function () {
         totals.append(total);
     }
 
+    function updateExportLink() {
+        var exportBtn = $('#detail-export-excel');
+        if (!exportBtn.length) return;
+        var exportUrl = new URL(exportBtn.attr('href'), window.location.href);
+        exportUrl.searchParams.set('tahun', $('#detail-tahun').val());
+        var cabang = $('#detail-cabang').val().trim();
+        if (cabang) {
+            exportUrl.searchParams.set('cabang', cabang);
+        } else {
+            exportUrl.searchParams.delete('cabang');
+        }
+        exportBtn.attr('href', exportUrl.toString());
+    }
+
     function loadData() {
         if (request) request.abort();
         loaded = false;
         var customerLink = new URL($('#detail-pelanggan').attr('href'), window.location.href);
         customerLink.searchParams.set('tahun', $('#detail-tahun').val());
         $('#detail-pelanggan').attr('href', customerLink.toString());
+        updateExportLink();
         $('#detail-scroll').attr('aria-busy', 'true');
         status.text('Memuat data verifikasi…');
         showState('Memuat data verifikasi…');
@@ -115,7 +130,10 @@ $(function () {
     }
 
     $('#detail-tahun').on('change', loadData);
-    $('#detail-cabang').on('input', renderRows);
+    $('#detail-cabang').on('input', function () {
+        updateExportLink();
+        renderRows();
+    });
     $('#detail-refresh').on('click', loadData);
     loadData();
 });

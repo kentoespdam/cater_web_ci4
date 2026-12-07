@@ -82,4 +82,5 @@ $routes->group("cetak", static function ($routes) {
     $routes->get("rekap_kondisi_baca", "Cetak\RekapKondisiBaca::index");
     $routes->get("detail_hasil_baca_0", "Cetak\DetailHasilBaca0::index");
     $routes->get("rekap_kondisi_baca_0", "Cetak\RekapKondisiBaca0::index");
+    $routes->get("grafik_verifikasi_0_detail", "Cetak\GrafikVerifikasi0Detail::index");
 });
